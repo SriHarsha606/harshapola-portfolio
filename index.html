@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sri Satya Harsha Pola — Data Analyst &amp; ML Research</title>
+<meta name="description" content="Portfolio of Sri Satya Harsha Pola — data analyst and ML researcher working across analytics pipelines, generative models and synthetic data." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#04060c;
+    --ink:#c6d8ec;
+    --pale:#e6f4ff;
+    --cyan:#35d6ff;
+    --amber:#ff9040;
+    --gold:#f5b942;
+    --sans:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--void);color:var(--ink);font-family:var(--sans);
+    overflow:hidden;-webkit-font-smoothing:antialiased;
+  }
+  canvas{position:fixed;inset:0;display:block}
+
+  .hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+  .hud > *{position:absolute}
+  .mono{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.18em}
+
+  .brand{top:26px;left:28px;line-height:1.9}
+  .brand .name{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.24em;color:var(--pale)}
+  .brand .role{opacity:.75}
+  .status{top:26px;right:28px;text-align:right;opacity:.68;line-height:1.9}
+
+  .stage{left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 24px}
+  .eyebrow{opacity:.9;margin-bottom:16px;color:var(--cyan)}
+  .display{
+    font-size:clamp(2.2rem,7.5vw,5.8rem);font-weight:500;line-height:.98;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--pale);
+    text-shadow:0 0 42px rgba(53,214,255,.28);
+  }
+  .sub{margin-top:18px;font-size:15.5px;line-height:1.62;max-width:44ch;margin-inline:auto;opacity:.88;color:#d9e6f4}
+
+  .index{left:28px;bottom:26px;display:flex;flex-direction:column;gap:9px;pointer-events:auto}
+  .index button{
+    background:none;border:0;cursor:pointer;padding:3px 0;text-align:left;
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink);opacity:.6;transition:opacity .3s,color .3s;
+  }
+  .index button:hover,.index button[aria-current="true"]{opacity:1;color:var(--cyan)}
+  .index button:focus-visible{outline:1px solid var(--cyan);outline-offset:3px}
+
+  .index .backBtn{color:var(--amber);opacity:.85;margin-top:4px}
+  .index .backBtn:hover{opacity:1;color:var(--gold)}
+  .cue{left:50%;bottom:24px;transform:translateX(-50%);opacity:.66;display:flex;gap:10px;align-items:center}
+  .cue .bar{display:block;width:1px;height:24px;background:linear-gradient(transparent,var(--cyan));animation:drop 2.4s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.2;transform:scaleY(.4)}50%{opacity:1;transform:scaleY(1)}}
+
+  .panel{
+    top:0;right:0;height:100%;width:min(520px,92vw);
+    padding:clamp(28px,6vh,64px) clamp(24px,4vw,52px);
+    display:flex;flex-direction:column;justify-content:center;gap:20px;
+    background:linear-gradient(to left,rgba(4,6,12,.985) 0%,rgba(4,6,12,.965) 62%,rgba(4,6,12,.80) 88%,rgba(4,6,12,0) 100%);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    opacity:0;pointer-events:none;
+  }
+  .panel.on{pointer-events:auto}
+  .panel .pIndex{color:var(--amber);opacity:1}
+  .panel h2{font-size:clamp(1.5rem,3.2vw,2.4rem);font-weight:500;text-transform:uppercase;letter-spacing:.06em;line-height:1.05;color:var(--pale)}
+  .rule{height:1px;background:linear-gradient(90deg,var(--cyan),transparent);opacity:.75}
+  .meta{display:flex;flex-direction:column;gap:7px;opacity:.86}
+  .panel p{font-size:15.5px;line-height:1.72;opacity:1;color:#d9e6f4;max-width:42ch}
+  .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .chip{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    padding:6px 10px;border:1px solid rgba(53,214,255,.42);color:#8ee6ff;opacity:1;font-size:10.5px;
+  }
+  .close{
+    align-self:flex-start;margin-top:4px;background:none;border:1px solid rgba(168,189,212,.3);
+    color:var(--ink);padding:10px 16px;cursor:pointer;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    transition:border-color .3s,color .3s;
+  }
+  .close:hover{border-color:var(--cyan);color:var(--pale)}
+  .close:focus-visible{outline:1px solid var(--cyan);outline-offset:3px}
+
+  .links{
+    left:50%;top:50%;transform:translate(-50%,-50%);
+    display:flex;flex-direction:column;gap:clamp(10px,2.2vh,20px);align-items:center;
+    opacity:0;pointer-events:none;text-align:center;
+  }
+  .links.on{pointer-events:auto}
+  .links .lead{margin-bottom:6px;opacity:.75}
+  .links a{
+    color:var(--ink);text-decoration:none;font-family:var(--mono);
+    font-size:clamp(12px,1.7vw,15px);letter-spacing:.26em;text-transform:uppercase;
+    padding:6px 4px;opacity:.8;transition:opacity .35s,color .35s;
+  }
+  .links a:hover,.links a:focus-visible{opacity:1;color:var(--cyan)}
+  .links a:focus-visible{outline:1px solid var(--cyan);outline-offset:4px}
+  .links .hint{margin-top:12px;opacity:.55}
+
+  .intro{position:fixed;inset:0;z-index:40;background:var(--void);display:flex;align-items:center;justify-content:center}
+  .intro-inner{text-align:center}
+  .intro .count{font-family:var(--mono);font-size:clamp(2.6rem,11vw,6rem);letter-spacing:.06em;color:var(--pale);line-height:1}
+  .intro .line{margin-top:20px;opacity:.45}
+  .intro .title{margin-top:10px;font-size:clamp(1.1rem,3.6vw,1.9rem);font-weight:500;text-transform:uppercase;letter-spacing:.32em;color:var(--pale);opacity:0}
+  .plist{display:flex;flex-direction:column;gap:7px;margin-top:2px;padding-left:13px;border-left:1px solid rgba(53,214,255,.22)}
+  .plist span{font-family:var(--mono);font-size:11px;line-height:1.62;letter-spacing:.03em;color:#bcd0e6;opacity:.92}
+  .subhint{margin-top:14px;opacity:.3}
+  .intro .tagline{margin-top:16px;font-size:clamp(.8rem,2.4vw,1.05rem);letter-spacing:.14em;
+    text-transform:uppercase;color:var(--cyan);opacity:0;font-family:var(--mono)}
+  .panel{overflow-y:auto;overscroll-behavior:contain}
+  .panelInner{margin:auto;display:flex;flex-direction:column;gap:20px;width:100%}
+  .blist{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .blist li{position:relative;padding-left:17px;font-size:14.5px;line-height:1.68;opacity:1;color:#cfdff0}
+  .blist li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1px;background:var(--cyan);opacity:.75}
+  .mgrid{display:flex;flex-direction:column;gap:15px}
+  .mrow{display:flex;align-items:baseline;gap:13px}
+  .mrow b{font-family:var(--mono);font-size:23px;font-weight:500;color:var(--pale);min-width:4.8ch;letter-spacing:.01em;flex-shrink:0;white-space:nowrap}
+  .mrow span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;line-height:1.55}
+  .ggrid{display:flex;flex-direction:column;gap:16px}
+  .grp h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--amber);opacity:1;font-weight:400;margin-bottom:9px;font-size:10.5px}
+  .links .bio{max-width:46ch;font-size:15px;line-height:1.68;opacity:.9;color:#d9e6f4;letter-spacing:0;
+    text-transform:none;font-family:var(--sans);margin-bottom:4px}
+  .links .avail{max-width:44ch;opacity:.72;margin-top:4px}
+  .links .edu{max-width:46ch;opacity:.58;margin-top:2px}
+  .cursor-pointer{cursor:pointer}
+
+  @media (max-width:680px){
+    .status{display:none}
+    .panel{background:linear-gradient(to top,rgba(4,6,12,.985) 76%,rgba(4,6,12,.93) 92%,rgba(4,6,12,0))}
+    .brand .role{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="hud" id="hud">
+  <div class="brand">
+    <div class="name" id="brandName">Harsha Pola</div>
+    <div class="role mono" id="brandRole">Data Analyst</div>
+  </div>
+  <div class="status mono">
+    <div id="st1">SYS / WEBGL</div>
+    <div id="st2">Open to roles</div>
+    <div id="st3">Station 01 / 04</div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="eyebrow mono" id="eyebrow">01 / Data</div>
+    <h1 class="display" id="title">Query Layer</h1>
+    <p class="sub" id="sub">Select the dial to open the record.</p>
+    <p class="subhint mono" id="subhint">Select the dial to open the record</p>
+  </div>
+
+  <div class="index" id="index"></div>
+  <div class="cue mono" id="cue"><span class="bar"></span>Scroll</div>
+
+  <div class="panel" id="panel">
+   <div class="panelInner">
+    <div class="mono pIndex" id="pIndex">001</div>
+    <h2 id="pTitle">—</h2>
+    <div class="rule"></div>
+    <div class="meta mono">
+      <span id="pCat">—</span>
+      <span id="pOrg">—</span>
+      <span id="pWhen">—</span>
+      <span id="pState">—</span>
+    </div>
+    <div id="pBody"></div>
+    <ul class="blist" id="pBullets"></ul>
+    <div class="mgrid" id="pMetrics"></div>
+    <div class="plist" id="pList"></div>
+    <div class="ggrid" id="pGroups"></div>
+    <div class="stack" id="pStack"></div>
+    <button class="close" id="close">Close record</button>
+   </div>
+  </div>
+
+  <nav class="links" id="links" aria-label="Contact">
+    <div class="lead mono">Get in touch</div>
+    <div class="bio" id="linkBio"></div>
+  </nav>
+</div>
+
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <div class="count" id="count">000</div>
+    <div class="line mono" id="introLine">Spinning up array</div>
+    <div class="title" id="introTitle">Sri Satya Harsha Pola</div>
+    <div class="tagline" id="introTag"></div>
+  </div>
+</div>
+
+<video id="vField" playsinline muted loop preload="auto" style="display:none"><source src="assets/field.mp4" type="video/mp4"></video>
+<video id="vGrid"  playsinline muted loop preload="auto" style="display:none"><source src="assets/grid.mp4" type="video/mp4"></video>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   EDIT ME — everything personal lives in this block
+   ===================================================================== */
+const CONFIG = {
+  name:'Sri Satya Harsha Pola',
+  role:'Data Analyst · ML Research',
+  place:'Open to roles',
+  tagline:'Half of this data never happened.',
+
+  bio:'Data analyst and ML researcher. I build the pipelines that move data, the generative models that invent it, and the systems that make people trust both.',
+  availability:'Open to data analyst, analytics engineering, BI and applied ML roles.',
+  education:'MS Data Science, University of West Florida · B.Tech ECE, JNTU Hyderabad',
+
+  links:[
+    { label:'Email',    href:'mailto:harsha.pola06@gmail.com' },
+    { label:'LinkedIn', href:'https://www.linkedin.com/in/srisatyaharshapola' },
+    { label:'GitHub',   href:'https://github.com/SriHarsha606' }
+  ],
+
+  /* Top level = categories on the rail. A category with `children` tunnels
+     inward when opened; a category without opens its record directly.      */
+  sections:[
+    {
+      idx:'001', kicker:'01 / Start', head:'Approach', tint:'#35d6ff', ring:'a',
+      sub:'Build the thing, prove it works, then explain it.',
+      record:{
+        title:'How I work', cat:'Method', org:'Both sides of the handoff', when:'', state:'',
+        paras:[
+          'Analytics work fails at the boundaries — where a pipeline hands off to a model, or a model hands off to someone who has to make a decision by Friday. I work on both sides of that handoff.',
+          'On the operational side that means ingestion in Python and SQL against REST APIs, profiling and validation strict enough to cut reporting discrepancies by over 30%, and Dockerised dashboards people actually open on a Monday morning.',
+          'On the research side it means generative models — GANs, VAEs, Gaussian Copula, SDV — producing data that behaves like the real thing while carrying none of the private information that made it sensitive. That work became five peer-reviewed papers and fed NSF-aligned proposals on applied AI for cybersecurity.',
+          "The useful part is the overlap: build the thing, prove whether it actually works, then explain the result to someone who doesn't care about the model."
+        ],
+        metrics:[
+          { n:'35,000+', label:'Daily records moved through monitoring and alerting' },
+          { n:'−30%',    label:'Reporting discrepancies, after profiling and validation' },
+          { n:'40%',     label:'Faster research throughput via automated pipelines' }
+        ],
+        stack:[]
+      }
+    },
+
+    {
+      idx:'002', kicker:'02 / Work', head:'Work', tint:'#f5b942', ring:'b',
+      sub:'Four systems. Systems, not screenshots.',
+      children:[
+        {
+          idx:'02.1', kicker:'02.1 / Forecasting', head:'Trade Insights', tint:'#35d6ff', ring:'a',
+          sub:'Predicting where global trade breaks before it breaks.',
+          record:{
+            title:'Trade Insights Engine',
+            cat:'Big data · Predictive modelling', org:'Project', when:'Selected work', state:'+20% accuracy',
+            stack:['Python','SQL','Apache Spark','AWS EC2 / S3 / RDS','Flask','XGBoost','LSTM','Tableau','Git'],
+            body:'A Spark and SQL pipeline over global trade datasets feeding XGBoost and LSTM models that forecast trade flows and supply-chain disruption. Flask APIs serve predictions into Tableau and Plotly dashboards; ingestion, training and serving all run on AWS.'
+          }
+        },
+        {
+          idx:'02.2', kicker:'02.2 / Generative AI', head:'CTGAN Study', tint:'#f5b942', ring:'b',
+          sub:'A synthetic set that only looks plausible is worthless.',
+          record:{
+            title:'CTGAN vs Gaussian Copula',
+            cat:'Generative AI · Privacy', org:'Published · ICMLT', when:'Selected work', state:'XVIII ICMLT Conference',
+            stack:['Python','SDV','CTGAN','Gaussian Copula','Scikit-learn','Statistical testing'],
+            body:'A controlled comparison of synthetic data generators: plain CTGAN against CTGAN conditioned with a Gaussian Copula. I measured statistical fidelity of the marginals and joint structure, then tested downstream ML utility — because a synthetic set that only looks plausible is worthless. This is the experiment drifting behind you right now.'
+          }
+        },
+        {
+          idx:'02.3', kicker:'02.3 / Simulation', head:'Supply Chain', tint:'#ff9040', ring:'a',
+          sub:'When the real data is too thin to model, generate it.',
+          record:{
+            title:'Supply Chain Optimization Engine',
+            cat:'Supply chain · Simulation', org:'Project', when:'Selected work', state:'+22% forecast accuracy',
+            stack:['GPT-Neo 125M','SDV','Gaussian Copula','Python Dash','Pandas','NumPy'],
+            body:'Where real logistics data was too thin to model, I generated it — GPT-Neo 125M plus SDV with Gaussian Copula produced realistic supply-chain records. Models trained on the combined set predict shipping delays and supplier reliability, surfaced through a Dash application built for scenario simulation.'
+          }
+        },
+        {
+          idx:'02.4', kicker:'02.4 / Vision', head:'Fitness Monitor', tint:'#35d6ff', ring:'b',
+          sub:'Feedback that arrives while the rep is still happening.',
+          record:{
+            title:'Real-time Fitness Monitoring',
+            cat:'Computer vision · Real time', org:'Published · WASET', when:'Selected work', state:'WASET IJCSE 18(7)',
+            stack:['Python','MediaPipe','OpenCV','NumPy','Pandas'],
+            body:'A vision system that tracks body movement live through MediaPipe pose estimation, classifies posture, and returns form feedback while the rep is still happening. Detection was the easy part — keeping the feedback loop fast enough to act on was the problem worth solving.'
+          }
+        }
+      ]
+    },
+
+    {
+      idx:'003', kicker:'03 / Research', head:'Publications', tint:'#ff9040', ring:'a',
+      sub:'Five papers on making fake data useful.',
+      children:[
+        {
+          idx:'03.1', kicker:'03.1 / 2025', head:'DDoS Defense', tint:'#ff9040', ring:'a',
+          sub:'Generative AI, resampling and ensembles against DDoS.',
+          record:{
+            title:'Hybrid intelligence for DDoS defense',
+            cat:'Peer-reviewed journal', org:'IJAIML 14(1)', when:'2025', state:'Prayaga, Prayaga, Misstle, Zuanazzi, Pola',
+            stack:['Generative AI','Resampling','Ensemble methods','Cybersecurity'],
+            body:'Combining generative AI, resampling and ensemble methods for DDoS defense — using synthetic minority traffic to rebalance heavily skewed attack data, then stacking classifiers over the rebalanced set. Published in the International Journal of Artificial Intelligence and Machine Learning, volume 14, issue 1.'
+          }
+        },
+        {
+          idx:'03.2', kicker:'03.2 / 2024', head:'VAE + GAN', tint:'#f5b942', ring:'b',
+          sub:'Unsupervised and supervised models on synthetic data.',
+          record:{
+            title:'Integrating unsupervised and supervised ML models for synthetic data analysis from VAE, GAN and variable clustering',
+            cat:'Peer-reviewed journal', org:'Intl. Journal of Data Analytics 5(1)', when:'2024',
+            state:'Prayaga, Devulapalli, Prayaga, Wade, Reddy, Pola',
+            stack:['VAE','GAN','Variable clustering','Supervised ML','Unsupervised ML'],
+            body:'Pairing unsupervised structure discovery with supervised evaluation to judge synthetic data produced by VAEs and GANs — variable clustering to understand what structure the generators preserved, then supervised models to test whether that structure survived into downstream tasks.'
+          }
+        },
+        {
+          idx:'03.3', kicker:'03.3 / 2024', head:'MediaPipe', tint:'#35d6ff', ring:'a',
+          sub:'The vision system, written up.',
+          record:{
+            title:'Real-time fitness monitoring with MediaPipe',
+            cat:'Peer-reviewed journal', org:'WASET IJCSE 18(7)', when:'2024', state:'Prayaga et al., Pola',
+            stack:['MediaPipe','Pose estimation','Real-time systems','Python'],
+            body:'The formal write-up of the vision work: pose estimation through MediaPipe, posture classification, and the latency budget that makes in-motion feedback possible. World Academy of Science, Engineering and Technology — International Journal of Computer and Systems Engineering, volume 18, issue 7.'
+          }
+        },
+        {
+          idx:'03.4', kicker:'03.4 / 2024', head:'ICMLT Paper', tint:'#f5b942', ring:'b',
+          sub:'CTGAN against CTGAN with a Gaussian Copula.',
+          record:{
+            title:'Generative AI: comparing CTGAN and CTGAN with Gaussian Copula in synthetic data generation',
+            cat:'Conference paper', org:'XVIII ICMLT Conference', when:'2024', state:'Prayaga et al., Pola',
+            stack:['CTGAN','Gaussian Copula','SDV','Statistical testing'],
+            body:'The conference presentation of the generator comparison — statistical fidelity of marginals and joint structure measured against downstream machine-learning utility, presented at the XVIII International Conference on Machine Learning Technologies.'
+          }
+        },
+        {
+          idx:'03.5', kicker:'03.5 / 2024', head:'Symposium', tint:'#ff9040', ring:'a',
+          sub:'Presented at the UWF Student Scholars Symposium.',
+          record:{
+            title:'Generative AI: comparing CTGAN and CTGAN with Gaussian Copula for synthetic data generation',
+            cat:'Symposium presentation', org:'UWF Student Scholars Symposium', when:'April 2024', state:'Pola, S.',
+            stack:['CTGAN','Gaussian Copula','Synthetic data'],
+            body:'Sole-authored presentation of the CTGAN and Gaussian Copula comparison at the University of West Florida Student Scholars Symposium.'
+          }
+        }
+      ]
+    },
+
+    {
+      idx:'004', kicker:'04 / Record', head:'Record', tint:'#35d6ff', ring:'b',
+      sub:'Three roles, one continuous argument.',
+      children:[
+        {
+          idx:'04.1', kicker:'04.1 / Current', head:'Data Analyst', tint:'#35d6ff', ring:'a',
+          sub:'Where the data comes in, and whether anyone can trust it.',
+          record:{
+            title:'Data Analyst — Titanium Wireless',
+            cat:'Pipelines & reporting', org:'Titanium Wireless', when:'Jan 2025 — Present', state:'Current role',
+            bullets:[
+              'Python, SQL and REST API pipelines feeding near real-time operational reporting.',
+              'Dashboards in Pandas/Plotly, Tableau and Salesforce Analytics Cloud, containerised with Docker.',
+              'Apex monitoring and alerting across 35,000+ daily records.',
+              'Profiling and validation that cut reporting discrepancies by over 30%.'
+            ],
+            stack:['Python','SQL','REST APIs','Pandas','Plotly','Tableau','Salesforce Analytics','Apex','Docker','Git'],
+            body:'A report nobody trusts is worse than no report at all, so most of the effort goes into the checks rather than the charts.'
+          }
+        },
+        {
+          idx:'04.2', kicker:'04.2 / Research', head:'Research Assistant', tint:'#f5b942', ring:'b',
+          sub:'Five papers on making fake data useful.',
+          record:{
+            title:'Research Assistant — University of West Florida',
+            cat:'Generative modelling', org:'University of West Florida', when:'Feb 2023 — Jun 2025', state:'Five publications',
+            bullets:[
+              'Led research in generative AI, synthetic data modelling and real-time vision systems.',
+              'Automated ingestion, preprocessing and modelling — 40% throughput gain.',
+              'GANs, VAEs, Gaussian Copula and SDV for high-fidelity private datasets.',
+              'Co-authored manuscripts and supported NSF-aligned proposals.'
+            ],
+            stack:['GANs','VAE','Gaussian Copula','SDV','TensorFlow','Keras','R','Python'],
+            body:'Generative models producing datasets that keep the statistical shape of the original while carrying none of the private information that made it sensitive. The five papers under Publications came out of this role.'
+          }
+        },
+        {
+          idx:'04.3', kicker:'04.3 / Foundation', head:'IT Analyst', tint:'#ff9040', ring:'a',
+          sub:'Before the analysis, the infrastructure underneath it.',
+          record:{
+            title:'IT Analyst — Galaxy Infotech',
+            cat:'Systems & networks', org:'Galaxy Infotech', when:'Jun 2020 — May 2022', state:'Foundation',
+            bullets:[
+              'Optimised SQL queries and built performance-monitoring reports for backend analysis.',
+              'Deployed enterprise ERP for manufacturing clients: integration, migration, training.',
+              'Administered Windows Server and Active Directory across client sites.',
+              'Worked with UI/UX, QA and backend teams in Agile using Git.'
+            ],
+            stack:['SQL tuning','Active Directory','Windows Server','ERP deployment','Networking','Agile','Git'],
+            body:'That background is the reason a data problem and a systems problem rarely look like two separate things to me — the bad number in the report usually starts somewhere further upstream.'
+          }
+        }
+      ]
+    },
+
+    {
+      idx:'005', kicker:'05 / Stack', head:'Stack', tint:'#f5b942', ring:'b',
+      sub:'Everything currently in the working set.',
+      record:{
+        title:'Tools & platforms', cat:'Working set', org:'Current', when:'', state:'',
+        groups:[
+          { label:'Languages',           items:['Python','SQL','R','Apex','C++','PowerShell'] },
+          { label:'ML & modelling',      items:['TensorFlow','Keras','Scikit-learn','XGBoost','SDV','CTGAN','MediaPipe'] },
+          { label:'Data engineering',    items:['Apache Spark','Airflow','Alteryx','Power Query','Pandas','NumPy','Purview'] },
+          { label:'Visualisation',       items:['Power BI','DAX','Tableau','Plotly','Dash','Seaborn','Excel'] },
+          { label:'Cloud & platform',    items:['AWS','BigQuery','Azure ML','Docker','Salesforce','Git','GitHub'] },
+          { label:'Ways of working',     items:['Agile','JIRA','Azure DevOps','Confluence','Teams','Slack'] },
+          { label:'Research vocabulary', items:['CTGAN','Gaussian Copula','Variational Autoencoders','Synthetic Data Vault','Apache Spark','XGBoost','Privacy-Preserving Analytics'] }
+        ],
+        stack:[]
+      }
+    }
+  ]
+};
+
+/* ===================================================================== */
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PI = Math.PI;
+const CATS = CONFIG.sections;
+const L0_COUNT = CATS.length + 1;
+const GAP = 20;
+const SUBGAP = 11;
+const DEPTH = 26;
+const CAM_Z = 8;
+const FINAL_X = CATS.length * GAP + 6;
+
+/* ---------- text scramble ---------- */
+const GLYPHS = '▚▞▓▒░#%&/\\<>*+=-_·:0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const running = new WeakMap();
+function scramble(el, text, opts={}){
+  const stagger = opts.stagger ?? 28, cycles = opts.cycles ?? 8;
+  if (REDUCED){ el.textContent = text; return; }
+  const prev = running.get(el); if (prev) cancelAnimationFrame(prev);
+  const chars = [...text], t0 = performance.now();
+  const tick = (now) => {
+    const t = now - t0; let out = '', live = false;
+    for (let i=0;i<chars.length;i++){
+      if (chars[i] === ' '){ out += ' '; continue; }
+      const b = i*stagger, e = b + cycles*26;
+      if (t < b){ out += GLYPHS[(i*7 + ((t/40)|0)) % GLYPHS.length]; live = true; }
+      else if (t < e){ out += GLYPHS[(Math.random()*GLYPHS.length)|0]; live = true; }
+      else out += chars[i];
+    }
+    el.textContent = out;
+    if (live) running.set(el, requestAnimationFrame(tick)); else running.delete(el);
+  };
+  running.set(el, requestAnimationFrame(tick));
+}
+
+/* ---------- renderer ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(52, innerWidth/innerHeight, 0.1, 300);
+camera.position.set(0, 0.2, 8);
+
+/* ---------- textures ---------- */
+const loader = new THREE.TextureLoader();
+const texRing = {
+  a: loader.load('assets/ring-a.jpg'),
+  b: loader.load('assets/ring-b.jpg')
+};
+Object.values(texRing).forEach(t => { t.minFilter = THREE.LinearFilter; t.generateMipmaps = true; });
+
+const vField = document.getElementById('vField');
+const vGrid  = document.getElementById('vGrid');
+const texField = new THREE.VideoTexture(vField);
+const texGrid  = new THREE.VideoTexture(vGrid);
+[texField, texGrid].forEach(t => { t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; });
+
+function playVideos(){
+  [vField, vGrid].forEach(v => { const p = v.play(); if (p && p.catch) p.catch(()=>{}); });
+}
+['pointerdown','keydown','touchstart'].forEach(e => addEventListener(e, playVideos, { once:true }));
+
+/* ---------- shared shaders ---------- */
+const VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+
+// ring plate: luminance keying + tint blend + radial sweep highlight
+const RING_FRAG = `
+  uniform sampler2D tMap; uniform vec3 uTint; uniform float uOpacity, uMix, uSweep, uTime, uHover;
+  varying vec2 vUv;
+  void main(){
+    vec4 t = texture2D(tMap, vUv);
+    float l = max(t.r, max(t.g, t.b));
+    if (l < 0.012) discard;
+    vec3 col = mix(t.rgb, uTint * l, uMix);
+
+    vec2 c = vUv - 0.5;
+    float ang = atan(c.y, c.x);
+    float sweep = smoothstep(0.55, 1.0, sin(ang * 1.0 - uTime * 0.9) * 0.5 + 0.5);
+    col += uTint * sweep * l * (0.35 + uHover * 0.8) * uSweep;
+    col += uTint * uHover * l * 0.45;
+
+    gl_FragColor = vec4(col * uOpacity, l * uOpacity);
+  }`;
+
+// video core: circular mask, luminance tint, rim
+const CORE_FRAG = `
+  uniform sampler2D tMap; uniform vec3 uTint; uniform float uOpacity, uGain, uTime;
+  varying vec2 vUv;
+  void main(){
+    vec2 c = vUv - 0.5;
+    float d = length(c);
+    if (d > 0.5) discard;
+    float ang = atan(c.y, c.x);
+    vec2 uv = vec2(fract(ang / 6.2831 + uTime * 0.02), fract(d * 1.8 + uTime * 0.05));
+    vec4 t = texture2D(tMap, uv);
+    float l = max(t.r, max(t.g, t.b));
+    float rim  = smoothstep(0.47, 0.5, d) * (1.0 - smoothstep(0.5, 0.505, d));
+    float body = smoothstep(0.5, 0.12, d);
+    vec3 col = uTint * (l * uGain * body + rim * 1.5);
+    gl_FragColor = vec4(col * uOpacity, (l * body * 0.9 + rim) * uOpacity);
+  }`;
+
+function ringPlate(tex, tint, size, opacity, mix){
+  const m = new THREE.ShaderMaterial({
+    vertexShader:VERT, fragmentShader:RING_FRAG,
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide,
+    uniforms:{
+      tMap:{value:tex}, uTint:{value:new THREE.Color(tint)},
+      uOpacity:{value:opacity}, uMix:{value:mix}, uSweep:{value:1},
+      uTime:{value:0}, uHover:{value:0}
+    }
+  });
+  return new THREE.Mesh(new THREE.PlaneGeometry(size, size), m);
+}
+
+/* ---------- backdrop field (procedural: drifting haze + depth motes) ---------- */
+const backdrop = new THREE.Mesh(
+  new THREE.PlaneGeometry(260, 90),
+  new THREE.ShaderMaterial({
+    vertexShader:VERT,
+    fragmentShader:`
+      uniform vec3 uTint; uniform float uOpacity, uTime;
+      varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+      float noise(vec2 p){
+        vec2 i = floor(p), f = fract(p);
+        f = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), f.x),
+                   mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+      }
+      float fbm(vec2 p){
+        float v = 0.0, a = 0.5;
+        for(int i=0;i<4;i++){ v += a*noise(p); p *= 2.07; a *= 0.5; }
+        return v;
+      }
+      void main(){
+        vec2 p = vUv * vec2(7.0, 2.2);
+
+        // slow nebular haze, two layers at different drift rates
+        float h1 = fbm(p + vec2(uTime * 0.016, uTime * 0.008));
+        float h2 = fbm(p * 2.4 - vec2(uTime * 0.011, 0.0));
+        float haze = smoothstep(0.42, 0.95, h1) * 0.62 + smoothstep(0.55, 1.0, h2) * 0.38;
+
+        // sparse depth motes drifting laterally
+        vec2 g = vUv * vec2(170.0, 62.0);
+        vec2 id = floor(g), f = fract(g);
+        float r = hash(id);
+        float mote = 0.0;
+        if (r > 0.962){
+          vec2 c = f - vec2(0.5 + 0.34 * sin(uTime * 0.25 + r * 43.0), 0.5);
+          mote = smoothstep(0.17, 0.0, length(c)) * (0.45 + 0.55 * sin(uTime * 0.7 + r * 31.0));
+        }
+
+        float vig = smoothstep(1.0, 0.08, length(vUv - 0.5));
+        vec3 col = uTint * haze * 0.55 + vec3(0.58,0.80,1.0) * mote * 0.85;
+        gl_FragColor = vec4(col * uOpacity * vig, 1.0);
+      }`,
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:{ uTint:{value:new THREE.Color('#2a5f8c')}, uOpacity:{value:0.8}, uTime:{value:0} }
+  })
+);
+backdrop.position.set(FINAL_X/2, 0, -60);
+scene.add(backdrop);
+
+/* ---------- stations: categories on the rail, children one level in ---- */
+const allDials = [];
+
+function buildDial(data, x, y, z, scale){
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.rotation.x = -0.10;
+  g.scale.setScalar(scale);
+  scene.add(g);
+
+  const primary   = data.ring === 'a' ? texRing.a : texRing.b;
+  const secondary = data.ring === 'a' ? texRing.b : texRing.a;
+
+  const outer = ringPlate(secondary, data.tint, 7.6, 0.42, 0.75); outer.position.z = -1.5;
+  const mid   = ringPlate(primary,   data.tint, 5.2, 0.95, 0.25); mid.position.z = 0;
+  const inner = ringPlate(secondary, '#ffffff', 3.0, 0.55, 0.55); inner.position.z = 0.9;
+  g.add(outer, mid, inner);
+
+  const core = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.1), new THREE.ShaderMaterial({
+    vertexShader:VERT, fragmentShader:CORE_FRAG,
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:{
+      tMap:{value: allDials.length % 2 ? texGrid : texField },
+      uTint:{value:new THREE.Color(data.tint)},
+      uOpacity:{value:0.9}, uGain:{value:1.5}, uTime:{value:0}
+    }
+  }));
+  core.position.z = 1.4;
+  g.add(core);
+
+  const tickGeo = new THREE.BoxGeometry(0.055, 0.3, 0.055);
+  const tickMat = new THREE.MeshBasicMaterial({ color:new THREE.Color(data.tint), transparent:true, opacity:0.75 });
+  const NT = 64;
+  const ticks = new THREE.InstancedMesh(tickGeo, tickMat, NT);
+  const dummy = new THREE.Object3D();
+  for (let k=0;k<NT;k++){
+    const a = (k/NT) * PI * 2, r = 3.35 + (k % 4 === 0 ? 0.18 : 0);
+    dummy.position.set(Math.cos(a)*r, Math.sin(a)*r, 0.4);
+    dummy.rotation.z = a + PI/2;
+    dummy.scale.set(1, k % 4 === 0 ? 1.9 : 1, 1);
+    dummy.updateMatrix();
+    ticks.setMatrixAt(k, dummy.matrix);
+  }
+  g.add(ticks);
+
+  const hit = new THREE.Mesh(new THREE.CircleGeometry(2.9, 32), new THREE.MeshBasicMaterial({ visible:false }));
+  hit.position.z = 1.5;
+  g.add(hit);
+
+  const d = { g, outer, mid, inner, core, ticks, tickMat, hit, data, spin:0, scale,
+              baseY:y, restZ:z + CAM_Z, focusZ:z + (scale < 1 ? 3.4 : 4.6) };
+  allDials.push(d);
+  return d;
+}
+
+function setDialVisible(d, on){ d.g.visible = on; }
+function plateOpacity(d, mul, dur){
+  gsap.to(d.outer.material.uniforms.uOpacity, { value:0.42*mul, duration:dur });
+  gsap.to(d.mid.material.uniforms.uOpacity,   { value:0.95*mul, duration:dur });
+  gsap.to(d.inner.material.uniforms.uOpacity, { value:0.55*mul, duration:dur });
+  gsap.to(d.core.material.uniforms.uOpacity,  { value:0.90*mul, duration:dur });
+  gsap.to(d.tickMat, { opacity:0.75*mul, duration:dur });
+}
+
+const cats = [];
+CATS.forEach((s, i) => {
+  const d = buildDial(s, i * GAP, 0, 0, 1);
+  d.kids = [];
+  (s.children || []).forEach((c, j) => {
+    const n = s.children.length;
+    const cx = i * GAP + (j - (n-1)/2) * SUBGAP;
+    const kid = buildDial(c, cx, 0, -DEPTH, 0.62);
+    kid.parentIdx = i;
+    kid.kidIdx = j;
+    setDialVisible(kid, false);
+    d.kids.push(kid);
+  });
+  cats.push(d);
+});
+
+/* ---------- particle volume (final) ---------- */
+const COUNT = innerWidth < 720 ? 9000 : 22000;
+function shapePoints(kind, n){
+  const a = new Float32Array(n*3);
+  for (let i=0;i<n;i++){
+    let x,y,z;
+    if (kind === 0){ const u = Math.random()*2-1, th = Math.random()*PI*2, r = Math.sqrt(1-u*u)*2.6; x=r*Math.cos(th); y=u*2.6; z=r*Math.sin(th); }
+    else if (kind === 1){ const t = Math.random()*PI*2, rr = 1.7+0.75*Math.cos(2*t); x=rr*Math.cos(3*t); y=rr*Math.sin(3*t); z=1.5*Math.sin(2*t); }
+    else if (kind === 2){ const s=2.1, f=(Math.random()*6)|0, u=(Math.random()*2-1)*s, v=(Math.random()*2-1)*s;
+      if(f===0){x=u;y=v;z=s}else if(f===1){x=u;y=v;z=-s}else if(f===2){x=u;y=s;z=v}else if(f===3){x=u;y=-s;z=v}else if(f===4){x=s;y=u;z=v}else{x=-s;y=u;z=v} }
+    else { const t = Math.random()*PI*2, ring = 1.6 + ((Math.random()*3)|0)*0.7;
+      x = Math.cos(t)*ring; y = Math.sin(t)*ring; z = (Math.random()-0.5)*0.35; }
+    const j = kind === 2 ? 0 : 0.14;
+    a[i*3]=x+(Math.random()-0.5)*j; a[i*3+1]=y+(Math.random()-0.5)*j; a[i*3+2]=z+(Math.random()-0.5)*j;
+  }
+  return a;
+}
+const SHAPES = [0,1,2,3].map(k => shapePoints(k, COUNT));
+let pTarget = SHAPES[3];
+const pPos = new Float32Array(COUNT*3), pVel = new Float32Array(COUNT*3), pSpeed = new Float32Array(COUNT);
+for (let i=0;i<COUNT;i++){ pPos[i*3]=(Math.random()-0.5)*18; pPos[i*3+1]=(Math.random()-0.5)*11; pPos[i*3+2]=(Math.random()-0.5)*18; }
+
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('aSpeed', new THREE.BufferAttribute(pSpeed,1));
+const pMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+  uniforms:{ uSize:{value:renderer.getPixelRatio()*2.3}, uGlow:{value:0} },
+  vertexShader:`
+    attribute float aSpeed; varying float vS; uniform float uSize;
+    void main(){ vS = aSpeed; vec4 mv = modelViewMatrix * vec4(position,1.0);
+      gl_PointSize = uSize * (13.0 / -mv.z) * (1.0 + vS*6.5);
+      gl_Position = projectionMatrix * mv; }`,
+  fragmentShader:`
+    varying float vS; uniform float uGlow;
+    void main(){
+      vec2 c = gl_PointCoord - 0.5; float d = dot(c,c);
+      if (d > 0.25) discard;
+      float fall = smoothstep(0.25, 0.0, d);
+      vec3 slow = vec3(0.09,0.24,0.38);
+      vec3 fast = vec3(1.0,0.62,0.26);
+      vec3 mid  = vec3(0.21,0.84,1.0);
+      float s = clamp(vS*8.0, 0.0, 1.0);
+      vec3 col = mix(mix(slow, mid, smoothstep(0.0,0.55,s)), fast, smoothstep(0.55,1.0,s));
+      col += uGlow*0.3;
+      gl_FragColor = vec4(col, fall * (0.32 + s*0.6));
+    }`
+});
+const points = new THREE.Points(pGeo, pMat);
+points.position.set(FINAL_X, 0, 0);
+scene.add(points);
+
+/* ---------- post pass ---------- */
+const PR = renderer.getPixelRatio();
+const rt = new THREE.WebGLRenderTarget(innerWidth*PR, innerHeight*PR, { minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter, format:THREE.RGBAFormat });
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const post = new THREE.ShaderMaterial({
+  uniforms:{
+    tDiffuse:{value:rt.texture},
+    uProgress:{value:0}, uAberr:{value:0}, uScan:{value:0}, uTime:{value:0}, uFade:{value:1}
+  },
+  vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position,1.0); }`,
+  fragmentShader:`
+    uniform sampler2D tDiffuse; uniform float uProgress, uAberr, uScan, uTime, uFade;
+    varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+    float fbm(vec2 p){ float v=0.0,a=0.5; for(int i=0;i<4;i++){ v+=a*noise(p); p*=2.03; a*=0.5; } return v; }
+
+    void main(){
+      float p = sin(clamp(uProgress,0.0,1.0)*3.14159);
+      vec2 uv = vUv;
+
+      float n = fbm(uv*4.0 + vec2(uTime*0.08, -uTime*0.05));
+      uv += (n-0.5)*0.042*p;
+      float band = step(0.985, hash(vec2(floor(uv.y*80.0), floor(uTime*12.0))));
+      uv.x += band*0.028*p;
+
+      float amt = 0.009*p + uAberr;
+      vec2 dir = uv - 0.5;
+      vec3 col;
+      col.r = texture2D(tDiffuse, uv + dir*amt).r;
+      col.g = texture2D(tDiffuse, uv).g;
+      col.b = texture2D(tDiffuse, uv - dir*amt).b;
+
+      // energy scan: cyan data wash instead of frost
+      float amtScan = clamp(p*0.8 + uScan, 0.0, 1.0);
+      float grid = fbm(uv*10.0 + 4.0)*0.6 + fbm(uv*30.0)*0.4;
+      float lines = smoothstep(0.42, 0.5, abs(fract(uv.y*140.0 + uTime*2.0) - 0.5));
+      float mask = smoothstep(1.0-amtScan, 1.0-amtScan+0.3, grid + amtScan*0.35);
+      vec3 wash = mix(vec3(0.16,0.72,1.0), vec3(1.0,0.62,0.26), grid*0.5) * (0.5 + lines*0.6);
+      col += wash * mask * amtScan * 0.85;
+
+      col += (hash(uv*(uTime+1.0))-0.5)*0.03;
+      float vig = smoothstep(1.2, 0.32, length(vUv-0.5));
+      col *= mix(0.62, 1.0, vig);
+      gl_FragColor = vec4(col*uFade, 1.0);
+    }`
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), post));
+
+/* ---------- DOM ---------- */
+const el = {
+  stage:document.getElementById('stage'), eyebrow:document.getElementById('eyebrow'),
+  title:document.getElementById('title'), sub:document.getElementById('sub'),
+  panel:document.getElementById('panel'), links:document.getElementById('links'),
+  cue:document.getElementById('cue'), index:document.getElementById('index'),
+  st3:document.getElementById('st3'), brandName:document.getElementById('brandName'),
+  brandRole:document.getElementById('brandRole'), st2:document.getElementById('st2'),
+  stack:document.getElementById('pStack')
+};
+el.brandName.textContent = CONFIG.name;
+el.brandRole.textContent = CONFIG.role;
+el.st2.textContent = CONFIG.place;
+const lb = document.getElementById('linkBio'); if (lb) lb.textContent = CONFIG.bio || '';
+document.getElementById('introTitle').dataset.label = CONFIG.name;
+document.getElementById('introTitle').textContent = CONFIG.name;
+
+CONFIG.links.forEach((l,i) => {
+  const a = document.createElement('a');
+  a.href = l.href; a.textContent = l.label;
+  a.dataset.label = l.label; a.dataset.shape = String(i % 4);
+  if (l.href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
+  el.links.appendChild(a);
+});
+const hint = document.createElement('div');
+hint.className = 'hint mono'; hint.textContent = 'Hover to reshape the field';
+const FIELD_STATES = ['Noise','Distribution','Manifold','Lattice'];
+el.links.appendChild(hint);
+
+if (CONFIG.availability){
+  const av = document.createElement('div');
+  av.className = 'avail mono'; av.textContent = CONFIG.availability;
+  el.links.appendChild(av);
+}
+if (CONFIG.education){
+  const ed = document.createElement('div');
+  ed.className = 'edu mono'; ed.textContent = CONFIG.education;
+  el.links.appendChild(ed);
+}
+
+let dots = [];
+function buildIndex(){
+  el.index.innerHTML = '';
+  if (state.level === 0){
+    for (let i=0;i<L0_COUNT;i++){
+      const b = document.createElement('button');
+      b.textContent = i < CATS.length ? CATS[i].idx : 'CONTACT';
+      b.addEventListener('click', () => goTo(i));
+      el.index.appendChild(b);
+    }
+  } else {
+    const kids = cats[state.cat].kids;
+    for (let i=0;i<kids.length;i++){
+      const b = document.createElement('button');
+      b.textContent = kids[i].data.idx;
+      b.addEventListener('click', () => goTo(i));
+      el.index.appendChild(b);
+    }
+    const back = document.createElement('button');
+    back.textContent = '\u2190 Back';
+    back.className = 'backBtn';
+    back.addEventListener('click', () => exitCategory());
+    el.index.appendChild(back);
+  }
+  dots = [...el.index.children];
+  markDots();
+}
+const markDots = () => dots.forEach((d,i) => d.setAttribute('aria-current', String(i === state.section)));
+
+/* ---------- navigation: two levels, tunnel between them ------------- */
+const state = { level:0, cat:0, section:0, locked:true, busy:false, opened:null };
+
+const listNow  = () => state.level === 0 ? cats : cats[state.cat].kids;
+const countNow = () => state.level === 0 ? L0_COUNT : cats[state.cat].kids.length;
+
+function camXFor(i){
+  if (state.level === 0) return i < cats.length ? cats[i].g.position.x : FINAL_X;
+  return cats[state.cat].kids[i].g.position.x;
+}
+function camZFor(){
+  return state.level === 0 ? CAM_Z : (-DEPTH + CAM_Z);
+}
+
+function goTo(i){
+  const max = countNow() - 1;
+  i = Math.max(0, Math.min(max, i));
+  if (state.busy || state.locked || i === state.section) return;
+  if (state.opened !== null) closeRecord();
+  state.busy = true;
+  const final = state.level === 0 && i === L0_COUNT - 1;
+  const dur = REDUCED ? 0.01 : 1.15;
+
+  gsap.to([el.stage, el.links], { opacity:0, duration:dur*0.3 });
+  const tl = gsap.timeline({ onComplete:() => { state.busy = false; } });
+  tl.fromTo(post.uniforms.uProgress, { value:0 },
+      { value:1, duration:dur, ease:'none', onComplete:() => { post.uniforms.uProgress.value = 0; } }, 0);
+  tl.to(camera.position, { x:camXFor(i), y:final ? 0 : 0.2, z:final ? 13 : camZFor(),
+      duration:dur, ease:'power2.inOut' }, 0);
+  tl.add(() => { state.section = i; markDots(); paintSection(i); }, dur*0.5);
+}
+
+/* ---- tunnel inward into a category ---- */
+function enterCategory(i){
+  const cat = cats[i];
+  if (!cat.kids.length) return;
+  state.busy = true;
+  const dur = REDUCED ? 0.01 : 1.5;
+
+  cat.kids.forEach(k => { setDialVisible(k, true); plateOpacity(k, 0, 0); });
+
+  gsap.to([el.stage, el.cue], { opacity:0, duration:0.3 });
+  const tl = gsap.timeline({ onComplete:() => { state.busy = false; } });
+
+  tl.fromTo(post.uniforms.uProgress, { value:0 },
+      { value:1, duration:dur, ease:'none', onComplete:() => { post.uniforms.uProgress.value = 0; } }, 0);
+  tl.to(post.uniforms.uAberr, { value:0.011, duration:0.3, ease:'power2.out' }, 0.05)
+    .to(post.uniforms.uAberr, { value:0, duration:0.7, ease:'power2.in' }, 0.4);
+  tl.to(post.uniforms.uScan, { value:0.62, duration:0.35 }, 0.1)
+    .to(post.uniforms.uScan, { value:0, duration:0.9, ease:'power2.inOut' }, 0.55);
+
+  /* the parent ring rushes past the camera as we pass through it */
+  tl.to(cat.outer.scale, { x:2.6, y:2.6, duration:dur, ease:'power2.in' }, 0);
+  tl.to(cat.mid.scale,   { x:2.2, y:2.2, duration:dur, ease:'power2.in' }, 0);
+  tl.to(cat.inner.scale, { x:1.9, y:1.9, duration:dur, ease:'power2.in' }, 0);
+  tl.to(cat.ticks.scale, { x:2.4, y:2.4, duration:dur, ease:'power2.in' }, 0);
+  tl.add(() => plateOpacity(cat, 0, dur*0.5), 0);
+
+  tl.to(camera.position, { x:cat.kids[0].g.position.x, y:0.2, z:-DEPTH + CAM_Z,
+      duration:dur, ease:'power2.inOut' }, 0);
+  tl.to(camera, { fov:66, duration:dur*0.45, ease:'power2.in',
+      onUpdate:() => camera.updateProjectionMatrix() }, 0);
+  tl.to(camera, { fov:52, duration:dur*0.55, ease:'power2.out',
+      onUpdate:() => camera.updateProjectionMatrix() }, dur*0.45);
+
+  tl.add(() => {
+    cat.kids.forEach((k,ki) => plateOpacity(k, 1, 0.7 + ki*0.06));
+    state.level = 1; state.cat = i; state.section = 0;
+    buildIndex(); paintSection(0);
+    gsap.to(el.cue, { opacity:0.66, duration:0.5 });
+  }, dur*0.55);
+}
+
+/* ---- tunnel back out ---- */
+function exitCategory(){
+  if (state.level === 0 || state.busy) return;
+  if (state.opened !== null) closeRecord();
+  const cat = cats[state.cat];
+  const i = state.cat;
+  state.busy = true;
+  const dur = REDUCED ? 0.01 : 1.25;
+
+  gsap.to(el.stage, { opacity:0, duration:0.3 });
+  const tl = gsap.timeline({ onComplete:() => { state.busy = false; } });
+
+  tl.fromTo(post.uniforms.uProgress, { value:0 },
+      { value:1, duration:dur, ease:'none', onComplete:() => { post.uniforms.uProgress.value = 0; } }, 0);
+  tl.to(post.uniforms.uScan, { value:0.4, duration:0.3 }, 0)
+    .to(post.uniforms.uScan, { value:0, duration:0.8, ease:'power2.inOut' }, 0.35);
+
+  tl.add(() => cat.kids.forEach(k => plateOpacity(k, 0, dur*0.45)), 0);
+
+  tl.to([cat.outer.scale, cat.mid.scale, cat.inner.scale, cat.ticks.scale],
+      { x:1, y:1, duration:dur, ease:'power3.out' }, 0);
+  tl.add(() => plateOpacity(cat, 1, dur*0.7), dur*0.25);
+
+  tl.to(camera.position, { x:i * GAP, y:0.2, z:CAM_Z, duration:dur, ease:'power2.inOut' }, 0);
+
+  tl.add(() => {
+    cat.kids.forEach(k => setDialVisible(k, false));
+    state.level = 0; state.section = i;
+    buildIndex(); paintSection(i);
+  }, dur*0.6);
+}
+
+function paintSection(i){
+  const final = state.level === 0 && i === L0_COUNT - 1;
+  el.cue.style.opacity = final ? 0 : 0.66;
+  const sh = document.getElementById('subhint'); if (sh) sh.style.opacity = final ? 0 : 0.3;
+  el.links.classList.toggle('on', final);
+
+  if (final){
+    scramble(el.st3, 'Contact', { stagger:14 });
+    gsap.to(el.stage, { opacity:0, duration:0.3 });
+    gsap.to(el.links, { opacity:1, duration:0.8, delay:0.25 });
+    [...el.links.querySelectorAll('a')].forEach(a => scramble(a, a.dataset.label, { stagger:24 }));
+    return;
+  }
+
+  const d = listNow()[i];
+  const s = d.data;
+  const label = state.level === 0
+    ? 'Section ' + s.idx + ' / ' + String(cats.length).padStart(3,'0')
+    : cats[state.cat].data.head + ' ' + (i+1) + ' / ' + cats[state.cat].kids.length;
+  scramble(el.st3, label, { stagger:14 });
+
+  gsap.to(el.links, { opacity:0, duration:0.3 });
+  gsap.to(el.stage, { opacity:1, duration:0.6, delay:0.1 });
+  scramble(el.eyebrow, s.kicker, { stagger:20 });
+  scramble(el.title, s.head, { stagger:34 });
+  el.sub.textContent = s.sub || '';
+  if (sh) sh.textContent = (d.kids && d.kids.length)
+    ? 'Select the dial to go deeper'
+    : 'Select the dial to open the record';
+}
+
+let wheelLock = 0;
+addEventListener('wheel', e => {
+  if (state.locked || state.opened !== null) return;
+  const now = performance.now();
+  if (now - wheelLock < 900 || Math.abs(e.deltaY) < 8) return;
+  wheelLock = now;
+  const dir = e.deltaY > 0 ? 1 : -1;
+  if (state.level === 1 && dir < 0 && state.section === 0){ exitCategory(); return; }
+  goTo(state.section + dir);
+}, { passive:true });
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (state.opened !== null){ closeRecord(); return; }
+    if (state.level === 1){ exitCategory(); return; }
+    return;
+  }
+  if (state.locked || state.opened !== null) return;
+  if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)) goTo(state.section+1);
+  if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){
+    if (state.level === 1 && state.section === 0){ exitCategory(); return; }
+    goTo(state.section-1);
+  }
+  if (e.key === 'Backspace' && state.level === 1) exitCategory();
+});
+
+let touchY = null;
+addEventListener('touchstart', e => { touchY = e.touches[0].clientY; }, { passive:true });
+addEventListener('touchend', e => {
+  if (touchY === null || state.locked || state.opened !== null) return;
+  const dy = touchY - e.changedTouches[0].clientY;
+  if (Math.abs(dy) > 55){
+    const dir = dy > 0 ? 1 : -1;
+    if (state.level === 1 && dir < 0 && state.section === 0) exitCategory();
+    else goTo(state.section + dir);
+  }
+  touchY = null;
+}, { passive:true });
+
+/* ---------- click: open the dial ---------- */
+const ray = new THREE.Raycaster();
+const pointer = new THREE.Vector2(-2,-2);
+let hovered = null;
+
+addEventListener('pointermove', e => {
+  pointer.x = (e.clientX/innerWidth)*2 - 1;
+  pointer.y = -(e.clientY/innerHeight)*2 + 1;
+});
+
+function pick(){
+  if (state.locked || state.busy || state.opened !== null) return null;
+  if (state.level === 0 && state.section >= cats.length) return null;
+  ray.setFromCamera(pointer, camera);
+  const d = listNow()[state.section];
+  if (!d) return null;
+  return ray.intersectObject(d.hit, false).length ? d : null;
+}
+renderer.domElement.addEventListener('click', () => {
+  const d = pick();
+  if (!d) return;
+  if (d.kids && d.kids.length) enterCategory(cats.indexOf(d));
+  else openRecord(d);
+});
+
+function openRecord(d){
+  state.opened = allDials.indexOf(d);
+  state.busy = true;
+  el.panel.classList.add('on');
+  const s = d.data.record || d.data, dur = REDUCED ? 0.01 : 1;
+
+  gsap.to([el.stage, el.cue], { opacity:0, duration:0.3 });
+  const tl = gsap.timeline({ onComplete:() => { state.busy = false; } });
+
+  // dolly-zoom
+  tl.to(camera.position, { x:d.g.position.x, y:0.1, z:d.focusZ, duration:dur*0.95, ease:'power3.inOut' }, 0);
+  tl.to(camera, { fov:36, duration:dur*0.95, ease:'power3.inOut', onUpdate:() => camera.updateProjectionMatrix() }, 0);
+
+  // aberration pulse + energy scan
+  tl.to(post.uniforms.uAberr, { value:0.008, duration:0.18, ease:'power2.out' }, 0.08)
+    .to(post.uniforms.uAberr, { value:0, duration:0.45, ease:'power2.in' }, 0.26);
+  tl.to(post.uniforms.uScan, { value:0.5, duration:0.3, ease:'power2.out' }, 0.26)
+    .to(post.uniforms.uScan, { value:0, duration:0.75, ease:'power2.inOut' }, 0.58);
+
+  // the dial opens: plates spread and dim, core takes over
+  tl.to(d.outer.scale, { x:1.42, y:1.42, duration:1.1, ease:'power3.out' }, 0.3);
+  tl.to(d.outer.material.uniforms.uOpacity, { value:0.12, duration:0.8 }, 0.3);
+  tl.to(d.mid.scale,   { x:1.16, y:1.16, duration:1.1, ease:'power3.out' }, 0.34);
+  tl.to(d.mid.material.uniforms.uOpacity, { value:0.3, duration:0.8 }, 0.34);
+  tl.to(d.inner.scale, { x:0.72, y:0.72, duration:1.0, ease:'power3.out' }, 0.34);
+  tl.to(d.inner.material.uniforms.uOpacity, { value:0.9, duration:0.8 }, 0.34);
+  tl.to(d.core.scale,  { x:1.5, y:1.5, duration:1.1, ease:'power3.out' }, 0.36);
+  tl.to(d.core.material.uniforms.uGain, { value:2.6, duration:0.9 }, 0.36);
+  tl.to(d.ticks.scale, { x:1.3, y:1.3, duration:1.1, ease:'power3.out' }, 0.3);
+  tl.to(d.tickMat, { opacity:0.2, duration:0.8 }, 0.3);
+
+  // panel
+  tl.add(() => {
+    gsap.fromTo(el.panel, { opacity:0 }, { opacity:1, duration:0.5 });
+    document.getElementById('pIndex').textContent = s.idx;
+    scramble(document.getElementById('pTitle'), s.title, { stagger:34 });
+    ['pCat','pOrg','pWhen','pState'].forEach((id,k) => {
+      const node = document.getElementById(id);
+      const val = [s.cat, s.org, s.when, s.state][k];
+      node.textContent = val || '';
+      node.style.display = val ? '' : 'none';
+      gsap.fromTo(node, { y:14, opacity:0 }, { y:0, opacity:0.86, duration:0.5, delay:k*0.06 });
+    });
+    const body = document.getElementById('pBody');
+    body.innerHTML = '';
+    const paras = s.paras || (s.body ? [s.body] : []);
+    paras.forEach((txt,k) => {
+      const para = document.createElement('p');
+      para.textContent = txt;
+      body.appendChild(para);
+      gsap.fromTo(para, { y:16, opacity:0 }, { y:0, opacity:1, duration:0.7, delay:0.18 + k*0.08 });
+    });
+
+    const bl = document.getElementById('pBullets');
+    bl.innerHTML = '';
+    (s.bullets || []).forEach((txt,k) => {
+      const li = document.createElement('li');
+      li.textContent = txt;
+      bl.appendChild(li);
+      gsap.fromTo(li, { x:-8, opacity:0 }, { x:0, opacity:1, duration:0.5, delay:0.24 + k*0.07 });
+    });
+
+    const mg = document.getElementById('pMetrics');
+    mg.innerHTML = '';
+    (s.metrics || []).forEach((m,k) => {
+      const row = document.createElement('div');
+      row.className = 'mrow';
+      const num = document.createElement('b'); num.textContent = m.n;
+      const lab = document.createElement('span'); lab.textContent = m.label;
+      row.appendChild(num); row.appendChild(lab);
+      mg.appendChild(row);
+      gsap.fromTo(row, { y:12, opacity:0 }, { y:0, opacity:1, duration:0.55, delay:0.3 + k*0.09 });
+    });
+
+    const gg = document.getElementById('pGroups');
+    gg.innerHTML = '';
+    (s.groups || []).forEach((grp,k) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'grp';
+      const h = document.createElement('h4'); h.textContent = grp.label;
+      const row = document.createElement('div'); row.className = 'stack';
+      grp.items.forEach(it => {
+        const chip = document.createElement('span');
+        chip.className = 'chip'; chip.textContent = it;
+        row.appendChild(chip);
+      });
+      wrap.appendChild(h); wrap.appendChild(row);
+      gg.appendChild(wrap);
+      gsap.fromTo(wrap, { y:12, opacity:0 }, { y:0, opacity:1, duration:0.5, delay:0.26 + k*0.07 });
+    });
+    const pl = document.getElementById('pList');
+    pl.innerHTML = '';
+    (s.list || []).forEach((line,k) => {
+      const row = document.createElement('span');
+      row.textContent = line;
+      pl.appendChild(row);
+      gsap.fromTo(row, { y:8, opacity:0 }, { y:0, opacity:0.92, duration:0.45, delay:0.26 + k*0.05 });
+    });
+    el.stack.innerHTML = '';
+    s.stack.forEach((c,k) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip'; chip.textContent = c;
+      el.stack.appendChild(chip);
+      gsap.fromTo(chip, { y:10, opacity:0 }, { y:0, opacity:1, duration:0.4, delay:0.3 + k*0.06 });
+    });
+    gsap.fromTo(document.getElementById('close'), { opacity:0 }, { opacity:1, duration:0.5, delay:0.45 });
+  }, dur*0.55);
+}
+
+function closeRecord(){
+  if (state.opened === null) return;
+  const d = allDials[state.opened];
+  state.opened = null; state.busy = true;
+  el.panel.classList.remove('on');
+  const dur = REDUCED ? 0.01 : 0.85;
+  const tl = gsap.timeline({ onComplete:() => { state.busy = false; } });
+
+  tl.to(el.panel, { opacity:0, duration:dur*0.35 }, 0);
+  tl.to(post.uniforms.uAberr, { value:0.005, duration:0.15 }, 0).to(post.uniforms.uAberr, { value:0, duration:0.35 }, 0.15);
+  tl.to(post.uniforms.uScan,  { value:0.34, duration:0.2 }, 0).to(post.uniforms.uScan, { value:0, duration:0.55 }, 0.2);
+
+  tl.to([d.outer.scale, d.mid.scale, d.inner.scale, d.ticks.scale], { x:1, y:1, duration:dur, ease:'power3.inOut' }, 0);
+  tl.to(d.core.scale, { x:1, y:1, duration:dur, ease:'power3.inOut' }, 0);
+  tl.to(d.outer.material.uniforms.uOpacity, { value:0.42, duration:dur }, 0);
+  tl.to(d.mid.material.uniforms.uOpacity,   { value:0.95, duration:dur }, 0);
+  tl.to(d.inner.material.uniforms.uOpacity, { value:0.55, duration:dur }, 0);
+  tl.to(d.core.material.uniforms.uGain, { value:1.5, duration:dur }, 0);
+  tl.to(d.tickMat, { opacity:0.75, duration:dur }, 0);
+  tl.to(camera.position, { x:d.g.position.x, y:0.2, z:d.restZ, duration:dur, ease:'power3.inOut' }, 0);
+  tl.to(camera, { fov:52, duration:dur, ease:'power3.inOut', onUpdate:() => camera.updateProjectionMatrix() }, 0);
+  tl.to(el.stage, { opacity:1, duration:0.5 }, dur*0.4);
+  tl.to(el.cue,   { opacity:0.45, duration:0.5 }, dur*0.4);
+}
+document.getElementById('close').addEventListener('click', closeRecord);
+
+/* ---------- link hover reshapes the field ---------- */
+[...el.links.querySelectorAll('a')].forEach(a => {
+  if (a.getAttribute('href') === '#') a.addEventListener('click', e => e.preventDefault());
+  const set = () => {
+    pTarget = SHAPES[+a.dataset.shape];
+    scramble(hint, 'Field / ' + FIELD_STATES[+a.dataset.shape], { stagger:16 });
+    scramble(a, a.dataset.label, { stagger:22 });
+    gsap.fromTo(pMat.uniforms.uGlow, { value:0.5 }, { value:0, duration:1.4, ease:'power2.out' });
+  };
+  a.addEventListener('pointerenter', set);
+  a.addEventListener('focus', set);
+});
+
+/* ---------- intro ---------- */
+function runIntro(){
+  const intro = document.getElementById('intro');
+  const count = document.getElementById('count');
+  const line  = document.getElementById('introLine');
+  const title = document.getElementById('introTitle');
+
+  post.uniforms.uFade.value = 0;
+  post.uniforms.uScan.value = 1;
+  camera.position.set(0, 0.2, 26);
+  playVideos();
+
+  if (REDUCED){
+    intro.remove();
+    post.uniforms.uFade.value = 1; post.uniforms.uScan.value = 0;
+    camera.position.z = CAM_Z; state.locked = false;
+    buildIndex(); paintSection(0);
+    return;
+  }
+
+  const o = { v:0 };
+  const tl = gsap.timeline();
+  tl.to(o, { v:100, duration:1.8, ease:'power1.inOut',
+      onUpdate:() => { count.textContent = String(Math.round(o.v)).padStart(3,'0'); } });
+  tl.add(() => scramble(line, 'Array online', { stagger:18 }), '-=0.45');
+  tl.to(count, { opacity:0, y:-14, duration:0.5 }, '+=0.2');
+  tl.to(line,  { opacity:0, y:-14, duration:0.5 }, '<');
+  tl.add(() => { title.style.opacity = 1; scramble(title, CONFIG.name, { stagger:46, cycles:11 }); });
+  tl.to({}, { duration:0.75 });
+  tl.add(() => { const tg = document.getElementById('introTag');
+    if (tg && CONFIG.tagline){ tg.style.opacity = 1; scramble(tg, CONFIG.tagline, { stagger:22, cycles:7 }); } });
+  tl.to({}, { duration:1.25 });
+  tl.to([title, document.getElementById('introTag')], { opacity:0, duration:0.6 });
+
+  tl.to(intro, { opacity:0, duration:0.7, onComplete:() => intro.remove() }, '-=0.2');
+  tl.to(post.uniforms.uFade, { value:1, duration:1.2, ease:'power2.out' }, '<');
+  tl.to(post.uniforms.uScan, { value:0, duration:1.9, ease:'power2.inOut' }, '<');
+  tl.to(post.uniforms.uAberr, { value:0.013, duration:0.25 }, '<')
+    .to(post.uniforms.uAberr, { value:0, duration:1.0, ease:'power2.in' }, '<0.25');
+  tl.to(camera.position, { z:CAM_Z, duration:2.3, ease:'power2.out' }, '<-0.45');
+  tl.add(() => {
+    state.locked = false; buildIndex(); paintSection(0);
+    scramble(el.brandName, CONFIG.name, { stagger:26 });
+  }, '-=0.9');
+}
+
+/* ---------- loop ---------- */
+const clock = new THREE.Clock();
+let tPrev = 0;
+function animate(){
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  const dt = Math.min(t - tPrev, 0.05); tPrev = t;
+  post.uniforms.uTime.value = t;
+  backdrop.material.uniforms.uTime.value = t;
+
+  const hit = pick();
+  if (hit !== hovered){
+    if (hovered) gsap.to([hovered.outer.material.uniforms.uHover, hovered.mid.material.uniforms.uHover, hovered.inner.material.uniforms.uHover], { value:0, duration:0.45 });
+    if (hit) gsap.to([hit.outer.material.uniforms.uHover, hit.mid.material.uniforms.uHover, hit.inner.material.uniforms.uHover], { value:1, duration:0.45 });
+    hovered = hit;
+    document.body.classList.toggle('cursor-pointer', !!hit);
+  }
+
+  allDials.forEach((d,i) => {
+    if (!d.g.visible) return;
+    const open = state.opened === i;
+    const boost = (hovered === d ? 1.9 : 1) * (open ? 2.6 : 1);
+    d.spin += dt * boost;
+    if (!REDUCED){
+      d.outer.rotation.z = -d.spin * 0.055 + i;
+      d.mid.rotation.z   =  d.spin * 0.085;
+      d.inner.rotation.z = -d.spin * 0.16;
+      d.ticks.rotation.z =  d.spin * 0.12;
+      d.g.position.y = d.baseY + Math.sin(t*0.5 + i) * 0.05;
+    }
+    [d.outer,d.mid,d.inner].forEach(m => { m.material.uniforms.uTime.value = t; });
+    d.core.material.uniforms.uTime.value = t;
+  });
+
+  if (!REDUCED && Math.abs(camera.position.x - FINAL_X) < 26){
+    const pos = pGeo.attributes.position.array, spd = pGeo.attributes.aSpeed.array;
+    const k = 2.5, damp = 0.90;
+    for (let i=0;i<COUNT;i++){
+      const i3 = i*3;
+      const x = pos[i3], y = pos[i3+1], z = pos[i3+2];
+      let vx = pVel[i3], vy = pVel[i3+1], vz = pVel[i3+2];
+      vx += (pTarget[i3]-x)*k*dt; vy += (pTarget[i3+1]-y)*k*dt; vz += (pTarget[i3+2]-z)*k*dt;
+      vx += Math.sin(y*1.3 + t*0.7)*0.3*dt; vy += Math.sin(z*1.1 - t*0.6)*0.3*dt; vz += Math.sin(x*1.2 + t*0.5)*0.3*dt;
+      vx *= damp; vy *= damp; vz *= damp;
+      pVel[i3]=vx; pVel[i3+1]=vy; pVel[i3+2]=vz;
+      pos[i3]=x+vx*dt; pos[i3+1]=y+vy*dt; pos[i3+2]=z+vz*dt;
+      spd[i] = Math.sqrt(vx*vx+vy*vy+vz*vz)*0.16;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+    pGeo.attributes.aSpeed.needsUpdate = true;
+    points.rotation.z = t*0.05;
+  }
+
+  if (!state.busy && !REDUCED){
+    camera.rotation.y += ((-pointer.x*0.05) - camera.rotation.y)*0.045;
+    camera.rotation.x += (( pointer.y*0.035) - camera.rotation.x)*0.045;
+  }
+
+  renderer.setRenderTarget(rt);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
+}
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  rt.setSize(innerWidth*renderer.getPixelRatio(), innerHeight*renderer.getPixelRatio());
+});
+
+animate();
+runIntro();
+})();
+</script>
+</body>
+</html>
